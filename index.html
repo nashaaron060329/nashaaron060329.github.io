@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>小红帽直播平台-高清流畅_互动新体验</title>
+    <meta name="description" content="小红帽直播平台是一款集高清直播、实时互动、智能推荐于一体的综合性直播服务平台。平台汇聚游戏、音乐、户外、美食等多元化内容，支持弹幕互动、礼物打赏、主播连麦等丰富功能，为用户打造沉浸式娱乐社交体验。快来小红帽直播，开启你的专属直播之旅吧！">
+    <meta name="keywords" content="小红帽直播平台,高清直播,实时互动,智能推荐,游戏直播,娱乐直播,弹幕互动,直播平台">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ============ 全局变量 & 重置 ============ */
+        :root {
+            --primary: #F04E3E;
+            --primary-dark: #D9382B;
+            --primary-light: #FF8C69;
+            --accent: #FFB347;
+            --bg-main: #FDF8F5;
+            --bg-gradient: linear-gradient(145deg, #FDF8F5 0%, #FFEDE5 100%);
+            --card-bg: rgba(255, 255, 255, 0.86);
+            --dark-card: rgba(28, 30, 44, 0.78);
+            --text-main: #2D2D2D;
+            --text-light: #7A7A7A;
+            --radius-lg: 70px;
+            --radius-md: 24px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
+            --shadow-hover: 0 18px 52px rgba(0, 0, 0, 0.14);
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --nav-h: 66px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--text-main);
+            background: var(--bg-gradient);
+            animation: fadeIn 0.7s ease;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes float-y {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-16px);
+            }
+        }
+        @keyframes pulse-ring {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes glow {
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.3);
+            }
+        }
+        /* ============ 固定导航栏 ============ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.06);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: var(--nav-h);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 42px;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+            box-shadow: 0 4px 14px rgba(240, 78, 62, 0.35);
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-menu a {
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        /* ============ 首屏 Banner ============ */
+        .hero {
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #FFF3F0 0%, #FFE0D6 50%, #FFD9CC 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: var(--nav-h);
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-bg::before,
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.5;
+            animation: glow 6s ease-in-out infinite alternate;
+        }
+        .hero-bg::before {
+            width: 320px;
+            height: 320px;
+            background: rgba(255, 140, 105, 0.4);
+            top: -60px;
+            right: 5%;
+        }
+        .hero-bg::after {
+            width: 240px;
+            height: 240px;
+            background: rgba(255, 179, 71, 0.35);
+            bottom: -30px;
+            left: 10%;
+            animation-delay: 2s;
+        }
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+        }
+        .hero-left {
+            flex: 1;
+            padding-bottom: 0;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            margin-bottom: 20px;
+        }
+        .hero-badge span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .hero-badge .arrow {
+            font-size: 14px;
+            line-height: 1;
+        }
+        .hero-left h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 900;
+            color: var(--text-main);
+            line-height: 1.2;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .hero-subtitle {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #6B6B6B;
+            margin-bottom: 22px;
+            max-width: 420px;
+        }
+        .hero-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+        .hero-tags span {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            border-radius: 40px;
+            padding: 4px 14px;
+            font-size: 13px;
+            color: #444;
+            font-weight: 500;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 18px rgba(240, 78, 62, 0.35);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(240, 78, 62, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-main);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 40px;
+            padding: 12px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-window {
+            width: 100%;
+            max-width: 460px;
+            background: #1E1E2C;
+            border-radius: 20px;
+            border: 4px solid #2A2A38;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: float-y 6s ease-in-out infinite;
+        }
+        .window-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #2A2A38;
+            border-radius: 16px 16px 0 0;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot.red {
+            background: #FF5F57;
+        }
+        .dot.yellow {
+            background: #FEBC2E;
+        }
+        .dot.green {
+            background: #28C840;
+        }
+        .window-url {
+            margin-left: auto;
+            font-size: 12px;
+            color: #888;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 12px;
+            border-radius: 40px;
+        }
+        .window-body {
+            display: flex;
+            padding: 20px;
+            gap: 12px;
+            align-items: center;
+            min-height: 180px;
+        }
+        .win-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .product-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+        }
+        .product-name {
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .win-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .ring-chart {
+            width: 100px;
+            height: 100px;
+        }
+        .ring-chart circle {
+            transition: stroke-dashoffset 1s;
+        }
+        .ring-text {
+            position: absolute;
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .win-right {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .data-item {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 8px 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .data-item span {
+            font-size: 10px;
+            color: #888;
+            display: block;
+            line-height: 1.2;
+        }
+        .data-item b {
+            font-size: 15px;
+            color: #fff;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        /* ============ 核心优势 ============ */
+        .section {
+            padding: 80px 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-header h2 {
+            font-size: clamp(26px, 3.5vw, 36px);
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+        .section-header p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+        #section-advantage {
+            background: linear-gradient(145deg, #1E2030 0%, #2A2D40 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+        #section-advantage .section-header h2 {
+            color: #fff;
+        }
+        #section-advantage .section-header p {
+            color: rgba(255, 255, 255, 0.55);
+        }
+        #section-advantage::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 120px;
+            height: 120px;
+            background: rgba(240, 78, 62, 0.2);
+            border-radius: 50%;
+            filter: blur(50px);
+            animation: glow 5s ease-in-out infinite;
+            z-index: 0;
+        }
+        #section-advantage::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            width: 160px;
+            height: 160px;
+            background: rgba(255, 179, 71, 0.15);
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: glow 8s ease-in-out infinite;
+            z-index: 0;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .advantage-card {
+            background: var(--dark-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .advantage-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+        }
+        .advantage-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .advantage-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.65);
+        }
+        /* ============ 精选视频 ============ */
+        #section-video {
+            background: #FAFAFA;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(240, 78, 62, 0.2);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+        .video-thumbnail .tag-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 30px;
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 2;
+        }
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 18px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            z-index: 2;
+        }
+        .play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+        .video-info {
+            padding: 16px 18px 20px;
+        }
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+        }
+        .video-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+        .video-meta i {
+            margin-right: 3px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .tag {
+            background: #F0F0F0;
+            color: #666;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        /* ============ 相关资讯 ============ */
+        #section-news {
+            background: #fff;
+        }
+        .section-divider {
+            width: 48px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin: 18px auto 40px;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: rgba(250, 250, 250, 0.9);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(240, 78, 62, 0.15);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.4;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 48px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: auto;
+            padding-bottom: 16px;
+        }
+        .news-link {
+            font-size: 14px;
+            color: #999;
+            font-weight: 500;
+            transition: color 0.3s;
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .news-link:hover {
+            color: var(--primary);
+        }
+        /* ============ FAQ ============ */
+        #section-faq {
+            background: #F7F7F7;
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question i {
+            color: var(--primary);
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .faq-question h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            flex: 1;
+        }
+        .faq-question .fa-chevron-down {
+            color: #aaa;
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+        .faq-item.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 24px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+            padding: 0 24px 20px;
+        }
+        .faq-answer ul {
+            padding-left: 20px;
+        }
+        .faq-answer li {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 4px;
+        }
+        .faq-answer li::marker {
+            color: var(--primary);
+        }
+        /* ============ 评论留言 ============ */
+        #section-comment {
+            background: #fff;
+            padding: 80px 0;
+        }
+        .comment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 32px;
+        }
+        .comment-form-wrap {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            height: fit-content;
+        }
+        .comment-form-wrap h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+        .comment-form-wrap input,
+        .comment-form-wrap textarea {
+            width: 100%;
+            border: 1px solid #E5E5E5;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+            background: #FAFAFA;
+        }
+        .comment-form-wrap input {
+            margin-bottom: 16px;
+        }
+        .comment-form-wrap textarea {
+            height: 120px;
+            resize: vertical;
+            margin-bottom: 16px;
+        }
+        .comment-form-wrap input:focus,
+        .comment-form-wrap textarea:focus {
+            border-color: var(--primary);
+            background: #fff;
+        }
+        .comment-form-wrap .btn-submit {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .comment-form-wrap .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .comment-list-wrap {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .comment-scroll {
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .comment-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .comment-scroll::-webkit-scrollbar-thumb {
+            background: #E0E0E0;
+            border-radius: 4px;
+        }
+        .comment-item {
+            display: flex;
+            flex-direction: column;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .comment-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            flex: 1;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: #BBB;
+        }
+        .comment-tag {
+            align-self: flex-start;
+            background: #F5F5F5;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            color: #666;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        .comment-footer {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: #999;
+        }
+        .comment-footer span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .comment-footer span:hover {
+            color: var(--primary);
+        }
+        .load-more-hint {
+            text-align: center;
+            padding: 20px 0 4px;
+            font-size: 13px;
+            color: #999;
+        }
+        .load-more-hint i {
+            display: block;
+            font-size: 16px;
+            margin-top: 4px;
+            animation: float-y 2s ease-in-out infinite;
+        }
+        /* ============ 页脚 ============ */
+        .footer {
+            background: #1E2030;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0 24px;
+            text-align: center;
+            font-size: 13px;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .footer a {
+            color: rgba(255, 255, 255, 0.5);
+            transition: color 0.3s;
+        }
+        .footer a:hover {
+            color: var(--primary-light);
+        }
+        .footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin: 20px 0;
+        }
+        /* ============ 响应式 ============ */
+        @media (max-width: 1024px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 40px;
+                padding-bottom: 40px;
+            }
+            .hero {
+                height: auto;
+                min-height: 600px;
+            }
+            .hero-left {
+                padding-bottom: 20px;
+            }
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .hero-tags {
+                justify-content: center;
+            }
+            .hero-window {
+                max-width: 420px;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-container {
+                grid-template-columns: 1fr;
+            }
+            .comment-form-wrap {
+                margin-bottom: 24px;
+            }
+        }
+        @media (max-width: 640px) {
+            .nav-menu {
+                display: none;
+            }
+            .hero-left h1 {
+                font-size: 32px;
+            }
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-window {
+                max-width: 100%;
+            }
+            .section {
+                padding: 48px 0;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .comment-scroll {
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ====== 导航栏 ====== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-video"></i></div>
+                <span class="logo-text">小红帽直播</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#section-hero">首页</a>
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">留言</a>
+            </div>
+        </div>
+    </nav>
+    <!-- ====== 首屏 Banner ====== -->
+    <section class="hero" id="section-hero">
+        <div class="hero-bg"></div>
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="hero-badge"><span><span class="arrow">→</span> 热门直播平台</span></div>
+                <h1>小红帽直播平台</h1>
+                <p class="hero-subtitle">海量精彩内容，实时互动互联<br>让每一次观看都无比享受</p>
+                <div class="hero-tags">
+                    <span>高清直播</span>
+                    <span>实时互动</span>
+                    <span>智能推荐</span>
+                </div>
+                <div class="hero-btns">
+                    <a href="#section-video" class="btn-primary">立即观看</a>
+                    <a href="#" class="btn-secondary">主播入驻</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-window">
+                    <div class="window-bar">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="window-url">www.xiaohongmao.com</span>
+                    </div>
+                    <div class="window-body">
+                        <div class="win-left">
+                            <div class="product-icon"><i class="fas fa-camera"></i></div>
+                            <span class="product-name">小红帽</span>
+                        </div>
+                        <div class="win-center">
+                            <svg class="ring-chart" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="60" cy="60" r="50" stroke="#333" stroke-width="8"/>
+                                <circle cx="60" cy="60" r="50" stroke="#F04E3E" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="55" stroke-linecap="round"/>
+                            </svg>
+                            <span class="ring-text">85%</span>
+                        </div>
+                        <div class="win-right">
+                            <div class="data-item"><span>在线人数</span><b>12.8万</b></div>
+                            <div class="data-item"><span>直播热度</span><b>98.6</b></div>
+                            <div class="data-item"><span>互动率</span><b>78%</b></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ====== 核心优势 ====== -->
+    <section class="section" id="section-advantage">
+        <div class="section-header">
+            <h2>核心优势</h2>
+            <p>小红帽直播平台，为极致体验而生</p>
+        </div>
+        <div class="advantage-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-signal"></i></div>
+                <h3>高清流畅</h3>
+                <p>先进编码技术，4K超清真·1080P零卡顿，极致画质体验。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-bolt"></i></div>
+                <h3>超低延迟</h3>
+                <p>毫秒级推流传输，互动弹幕零延迟，畅享实时交流。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-brain"></i></div>
+                <h3>智能推荐</h3>
+                <p>AI算法精准匹配兴趣，越看越懂你，发现宝藏直播。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>全端同步</h3>
+                <p>手机、电脑、平板多端无缝衔接，随时续看不错过精彩。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-heart"></i></div>
+                <h3>丰富互动</h3>
+                <p>弹幕、礼物、连麦、PK一应俱全，玩转直播新潮流。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>安全可靠</h3>
+                <p>全站加密保护，内容审核严格，营造清朗网络空间。</p>
+            </div>
+        </div>
+    </section>
+    <!-- ====== 精选视频 ====== -->
+    <section class="section" id="section-video">
+        <div class="section-header">
+            <h2>精选 <span style="color:var(--primary);">视频</span> 推荐</h2>
+            <p>热点内容一网打尽，精彩不容错过</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#1E3A5F,#4A90D9);">
+                    <div class="tag-label"><i class="fas fa-gamepad"></i> 游戏</div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <div class="video-duration">24:16</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">《王者荣耀》巅峰赛名场面</h3>
+                    <p class="video-desc">顶尖操作，极限反杀，一场让观众直呼过瘾的巅峰对决。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 128.6万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 8.2万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">热门</span>
+                        <span class="tag">电竞</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#4A1E5F,#9D4AD9);">
+                    <div class="tag-label"><i class="fas fa-music"></i> 音乐</div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <div class="video-duration">18:42</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">音乐节现场：翻唱经典金曲</h3>
+                    <p class="video-desc">清澈嗓音演绎经典旋律，一场耳朵的盛宴。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 89.3万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 6.1万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">炸场</span>
+                        <span class="tag">翻唱</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#1E5F3E,#4AD9A0);">
+                    <div class="tag-label"><i class="fas fa-hiking"></i> 户外</div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <div class="video-duration">32:08</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">野外生存挑战：荒野求生</h3>
+                    <p class="video-desc">深山中搭建庇护所、钻木取火，真实生存技能全记录。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 236.1万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 15.4万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">独家</span>
+                        <span class="tag">探险</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#5F4A1E,#D9A04A);">
+                    <div class="tag-label"><i class="fas fa-utensils"></i> 美食</div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <div class="video-duration">15:30</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">深夜食堂：巷子里的烟火气</h3>
+                    <p class="video-desc">探访城市角落的深夜小馆，品尝最地道的治愈美食。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 67.8万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 3.9万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">治愈</span>
+                        <span class="tag">探店</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#5F1E4A,#D94A9D);">
+                    <div class="tag-label"><i class="fas fa-star"></i> 娱乐</div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <div class="video-duration">42:55</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">多才多艺主播连麦秀</h3>
+                    <p class="video-desc">多位人气主播同台PK，才艺比拼笑料不断。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 192.4万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 11.2万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">连麦</span>
+                        <span class="tag">综艺</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#1E5F5F,#4AD9D9);">
+                    <div class="tag-label"><i class="fas fa-book-open"></i> 知识</div>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <div class="video-duration">28:20</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">科普讲堂：人工智能改变生活</h3>
+                    <p class="video-desc">用通俗易懂的方式讲解AI技术如何深入日常生活。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 54.2万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 4.5万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">干货</span>
+                        <span class="tag">科普</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ====== 相关资讯 ====== -->
+    <section class="section" id="section-news">
+        <div class="section-header">
+            <h2>相关资讯</h2>
+            <p>掌握平台动态，了解行业风向</p>
+        </div>
+        <div class="section-divider"></div>
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-date">2026-03-28</div>
+                <h3 class="news-title">小红帽直播平台全新改版 互动体验再升级</h3>
+                <p class="news-excerpt">新版本引入AI智能推荐引擎，为用户带来更精准的内容匹配和更流畅的交互体验。</p>
+                <span class="news-link">查看详情 →</span>
+            </div>
+            <div class="news-card">
+                <div class="news-date">2026-03-22</div>
+                <h3 class="news-title">直播行业新趋势 小红帽引领内容生态变革</h3>
+                <p class="news-excerpt">从秀场到全场景，小红帽平台的多元化内容布局正在重新定义直播行业标准。</p>
+                <span class="news-link">查看详情 →</span>
+            </div>
+            <div class="news-card">
+                <div class="news-date">2026-03-15</div>
+                <h3 class="news-title">小红帽直播×公益项目 正能量传递温暖</h3>
+                <p class="news-excerpt">平台携手公益组织发起线上募捐直播，累计筹集善款超百万元。</p>
+                <span class="news-link">查看详情 →</span>
+            </div>
+            <div class="news-card">
+                <div class="news-date">2026-03-08</div>
+                <h3 class="news-title">平台主播故事：从草根到百万粉丝的蜕变</h3>
+                <p class="news-excerpt">一位普通游戏主播在小红帽平台奋斗两年，最终成为百万粉丝大主播的励志故事。</p>
+                <span class="news-link">查看详情 →</span>
+            </div>
+            <div class="news-card">
+                <div class="news-date">2026-02-26</div>
+                <h3 class="news-title">夏日盛典直播季 小红帽精彩内容全盘点</h3>
+                <p class="news-excerpt">为期一个月的夏日盛典活动圆满收官，优质主播联手奉献了数百场精彩直播。</p>
+                <span class="news-link">查看详情 →</span>
+            </div>
+            <div class="news-card">
+                <div class="news-date">2026-02-18</div>
+                <h3 class="news-title">技术与创新 小红帽AI推荐算法深度解读</h3>
+                <p class="news-excerpt">深入了解小红帽直播背后的智能推荐系统如何让每一个用户都能找到最爱。</p>
+                <span class="news-link">查看详情 →</span>
+            </div>
+        </div>
+    </section>
+    <!-- ====== 常见问题 FAQ ====== -->
+    <section class="section" id="section-faq">
+        <div class="section-header">
+            <h2>常见问题</h2>
+            <p>你想知道的都在这里</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <i class="fas fa-list-ul"></i>
+                    <h3>小红帽直播平台有哪些特色功能？</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>高清画质：支持1080P/4K超清直播，画面细腻流畅</li>
+                        <li>低延迟互动：毫秒级推流传输，弹幕礼物即时送达</li>
+                        <li>互动玩法丰富：连麦PK、礼物特效、多人直播间</li>
+                        <li>AI智能推荐：基于兴趣模型精准匹配用户喜欢的内容</li>
+                        <li>全端覆盖：手机、电脑、平板多平台无缝同步观看</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>如何在平台申请成为主播？</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>注册账号并完成实名认证</li>
+                        <li>在创作者中心提交入驻申请</li>
+                        <li>通过平台内容规范审核</li>
+                        <li>参加基础直播培训课程</li>
+                        <li>开通权限后即可开播</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-gift"></i>
+                    <h3>礼物系统如何运作？</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>用户充值平台金币后购买虚拟礼物</li>
+                        <li>主播收到礼物后可在钱包中兑换现金</li>
+                        <li>平台对礼物收益收取合理服务费</li>
+                        <li>每周可申请提现一次</li>
+                        <li>部分特殊礼物带动态特效</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-shield-virus"></i>
+                    <h3>平台如何保证直播内容安全？</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>AI内容审核系统实时监测直播间</li>
+                        <li>人工审核团队24小时值班</li>
+                        <li>用户举报后一分钟内响应处理</li>
+                        <li>违规内容立即中断并下线</li>
+                        <li>主播信用分制度有效约束行为</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-photo-video"></i>
+                    <h3>小红帽直播支持哪些直播类型？</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>游戏电竞直播：王者荣耀、LOL、吃鸡等</li>
+                        <li>才艺表演直播：唱歌、舞蹈、乐器</li>
+                        <li>户外探险直播：旅行、徒步、野外生存</li>
+                        <li>美食生活直播：探店、烹饪、夜宵</li>
+                        <li>知识教育直播：语言学习、编程、科普</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-wifi"></i>
+                    <h3>观看直播会消耗多少流量？</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>标清画质约200MB/小时</li>
+                        <li>高清画质约500MB/小时</li>
+                        <li>超清画质约1GB/小时</li>
+                        <li>支持流量节省模式</li>
+                        <li>可设置自动清晰度切换</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ====== 评论留言 ====== -->
+    <section class="section" id="section-comment">
+        <div class="section-header">
+            <h2>用户留言</h2>
+            <p>分享你的看法，与万千观众一起讨论</p>
+        </div>
+        <div class="section-divider"></div>
+        <div class="comment-container">
+            <div class="comment-form-wrap">
+                <h3><i class="fas fa-edit"></i> 发布留言</h3>
+                <input type="text" placeholder="你的昵称" maxlength="20">
+                <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                <button class="btn-submit"><i class="fas fa-arrow-up"></i> 发布留言</button>
+            </div>
+            <div class="comment-list-wrap">
+                <div class="comment-scroll" id="commentScroll"></div>
+                <div class="load-more-hint">向下滑动查看更多留言 <i class="fas fa-angle-double-down"></i></div>
+            </div>
+        </div>
+    </section>
+    <!-- ====== 页脚 ====== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>© 2026 小红帽直播平台 版权所有 | 京ICP备XXXXXXXX号</p>
+            <p>免责声明：本平台部分内容来源于网络，仅供学习和娱乐使用，请合理安排时间，理性上网。</p>
+            <p><a href="#">关于我们</a> | <a href="#">联系方式</a> | <a href="#">用户协议</a> | <a href="#">隐私政策</a></p>
+        </div>
+    </footer>
+    <!-- ====== JavaScript ====== -->
+    <script>
+        // ==== FAQ 手风琴 ====
+        document.querySelectorAll('.faq-question').forEach(function(q) {
+            q.addEventListener('click', function() {
+                var item = this.parentElement;
+                var active = document.querySelector('.faq-item.active');
+                if (active && active !== item) {
+                    active.classList.remove('active');
+                }
+                item.classList.toggle('active');
+            });
+        });
+        // ==== 动态生成50条评论 ====
+        (function() {
+            var nicknames = [
+                '追光的小红帽', '直播小迷妹', '深夜看播人', '爆米花配直播', '快乐冲浪选手',
+                '弹幕发射员', '椅子上的猫', '赛博路人甲', '星空下的约定', '干饭看播王',
+                '云端漫步者', '奶油味桃子', '春风十里不如', '雨夜带伞的猫', '北巷长歌',
+                '南风知我意', '一口一个红豆', '软萌兔斯基', '科技宅男阿伟', '爱看直播的小王',
+                '月光落在左肩', '橘子汽水味', '草莓味的风', '追番不熬夜', '放课后少年',
+                '麻辣烫不要辣', '夏日冰淇淋', '毛绒玩具熊', '工地上的诗人', '一只酸柠檬',
+                '可乐不加冰', '香芋奶茶三分甜', '晚风轻拂面', '羊村顶流', '葡萄味的夏天',
+                '像素画爱好者', '看直播的鲸鱼', '夜风中的铃兰', '绿茶三分糖', '慕斯蛋糕',
+                '小红帽的邻居', '屏幕前的我', '键盘上的舞者', '沙漠里的骆驼', '春天的熊',
+                '六便士与月亮', '薄荷糖微凉', '穿云箭来了', '小鹿乱撞', '秃头小宝贝'
+            ];
+            var texts = [
+                '画质真的绝了，4K超清看直播太爽了！',
+                '小红帽的推荐算法好准，总能刷到喜欢的内容。',
+                '主播互动感很强，弹幕回复很及时！',
+                '从游戏直播追到这里，体验越来越好。',
+                '建议增加更多滤镜效果，让主播画质更美观。',
+                '弹幕功能很流畅，一点都不卡。',
+                '礼物特效超酷炫，充值也方便。',
+                '客服响应速度很快，问题解决很及时。',
+                '希望出更多户外直播内容！',
+                '深夜看美食直播看饿了，主播太会吃了。',
+                '这个平台的主播素质都比较高，点赞。',
+                '朋友推荐的，用了之后真的回不去了。',
+                '界面设计很清爽，符合我的审美。',
+                '连麦功能好有意思，主播们互动超有梗。',
+                '希望增加更多影视剧解说直播！',
+                '用平板看直播体验也很好，适配不错。',
+                '节目单很丰富，每天都有新内容看。',
+                '打赏功能很顺畅，小礼物很可爱。',
+                'AI字幕功能对听力不好的用户很友好。',
+                '换了几个平台，还是小红帽最合心意。',
+                '内容监管做得不错，弹幕区很干净。',
+                '期待平台签约更多大主播！',
+                '在公交上看直播也很流畅，5G优化不错。',
+                '这个月已经刷了几十小时了，太上头了。',
+                '主播的声音都好好听，很有感染力。',
+                '希望开通更多高清码率选项。',
+                '第一次用就被圈粉了，已推荐给舍友。',
+                '平台的推荐流里总能发现宝藏主播。',
+                '直播回放功能太实用，错过了也能补看。',
+                '红包雨活动好有意思，抢了不少福利！',
+                '希望增加深夜档温柔系主播场控服务。',
+                '开了会员免广告，非常值！',
+                '有些直播间氛围好好，像朋友聚会一样。',
+                '用流量看也依然清晰，压缩技术不错。',
+                '过场动画很精致，细节拉满。',
+                '希望每周都能有主题日晚会直播！',
+                '主播的ID很好记，关注起来方便。',
+                '弹幕礼仪保持的可以，键盘侠不多。',
+                '想看更多舞蹈区专业的直播间！',
+                '有一次看球赛直播，氛围直接燃爆！',
+                '语音聊天室功能开发得很完善。',
+                '画质调节选项丰富，自定义空间大。',
+                '看了一场助农直播，买了超多好东西。',
+                '平台小活动很多，经常能薅到羊毛。',
+                '小红帽的小程序端也很好用！',
+                '希望增加直播间背景虚化调节。',
+                '已经连续签到45天了，坚持就是胜利。',
+                '主播聊天很有梗，比综艺节目还好看。',
+                '弹幕表情包可以更多样化一点就好了。',
+                '深夜失眠时看助眠直播，好多了。'
+            ];
+            var tags = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+            var tagIcons = {
+                '热议': 'fa-fire',
+                '理性': 'fa-balance-scale',
+                '热门': 'fa-fire',
+                '观点': 'fa-eye',
+                '精彩': 'fa-star',
+                '讨论': 'fa-comments',
+                '催更': 'fa-clock',
+                '好评': 'fa-thumbs-up'
+            };
+            // 生成近30天时间戳（精确到分钟）
+            function genTime(dayOffset, hour, minute) {
+                var now = new Date();
+                var d = new Date(now.getTime() - dayOffset * 24 * 60 * 60 * 1000);
+                d.setHours(hour, minute, Math.floor(Math.random() * 60), 0);
+                return d;
+            }
+            var comments = [];
+            for (var i = 0; i < 50; i++) {
+                var nick = nicknames[i % nicknames.length];
+                // 确保昵称不重复，如果重复则加后缀
+                if (i >= nicknames.length) {
+                    nick = nicknames[i % nicknames.length] + '_' + (Math.floor(i / nicknames.length) + 1);
+                }
+                var tag = tags[Math.floor(Math.random() * tags.length)];
+                var dayOffset = Math.floor(Math.random() * 30);
+                var hour = Math.floor(Math.random() * 24);
+                var minute = Math.floor(Math.random() * 60);
+                var dt = genTime(dayOffset, hour, minute);
+                var timeStr = dt.getFullYear() + '-' +
+                    String(dt.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(dt.getDate()).padStart(2, '0') + ' ' +
+                    String(dt.getHours()).padStart(2, '0') + ':' +
+                    String(dt.getMinutes()).padStart(2, '0');
+                comments.push({
+                    nick: nick,
+                    tag: tag,
+                    text: texts[i % texts.length],
+                    time: dt,
+                    timeStr: timeStr,
+                    likes: Math.floor(Math.random() * 1000),
+                    replies: Math.floor(Math.random() * 50)
+                });
+            }
+            // 按时间降序排序
+            comments.sort(function(a, b) { return b.time - a.time; });
+            var container = document.getElementById('commentScroll');
+            var html = '';
+            comments.forEach(function(c, idx) {
+                var avatarLetter = c.nick.charAt(0);
+                var iconClass = tagIcons[c.tag] || 'fa-comment';
+                html +=
+                    '<div class="comment-item">' +
+                    '<div class="comment-header">' +
+                    '<div class="comment-avatar">' + avatarLetter + '</div>' +
+                    '<span class="comment-name">' + c.nick + '</span>' +
+                    '<span class="comment-time">' + c.timeStr + '</span>' +
+                    '</div>' +
+                    '<div class="comment-tag"><i class="fas ' + iconClass + '"></i> ' + c.tag + '</div>' +
+                    '<div class="comment-text">' + c.text + '</div>' +
+                    '<div class="comment-footer">' +
+                    '<span><i class="far fa-thumbs-up"></i> ' + c.likes + '</span>' +
+                    '<span><i class="far fa-comment"></i> ' + c.replies + '</span>' +
+                    '</div>' +
+                    '</div>';
+            });
+            container.innerHTML = html;
+        })();
+    </script>
+    <!-- ====== 结构化数据 Schema ====== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "FAQPage",
+                "mainEntity": [{
+                    "@type": "Question",
+                    "name": "小红帽直播平台有哪些特色功能？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "高清画质：支持1080P/4K超清直播；低延迟互动：毫秒级推流传输；互动玩法丰富：连麦PK、礼物特效；AI智能推荐；全端覆盖。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "如何在平台申请成为主播？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "注册账号并完成实名认证，在创作者中心提交入驻申请，通过内容审核，参加直播培训后即可开播。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "礼物系统如何运作？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "用户充值金币购买虚拟礼物，主播收到礼物可兑换现金，平台收取合理服务费，每周可提现一次。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "平台如何保证直播内容安全？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "AI实时审核加人工团队24小时值班，用户举报快速响应，违规内容立即下线，主播信用分制度约束。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "小红帽直播支持哪些直播类型？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "支持游戏电竞、才艺表演、户外探险、美食生活、知识教育等多种直播类型。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "观看直播会消耗多少流量？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "标清约200MB/小时，高清约500MB/小时，超清约1GB/小时，支持流量节省模式和自动清晰度切换。"
+                    }
+                }]
+            }, {
+                "@type": "VideoObject",
+                "name": "小红帽直播平台精选视频合辑",
+                "description": "包含游戏、音乐、户外、美食、娱乐、知识等多元直播精选片段。",
+                "thumbnailUrl": "https://www.xiaohongmao.com/thumbnail.jpg",
+                "uploadDate": "2026-03-28T10:00:00+08:00"
+            }, {
+                "@type": "Article",
+                "name": "小红帽直播平台平台动态与行业资讯",
+                "description": "关注平台最新功能更新、主播故事与直播行业趋势。",
+                "datePublished": "2026-03-28",
+                "author": {
+                    "@type": "Organization",
+                    "name": "小红帽直播平台"
+                }
+            }]
+        }
+    </script>
+</body>
+</html>
